@@ -32,7 +32,7 @@ img,svg{display:block;max-width:100%}
 .ico{display:inline-flex;width:1.15em;height:1.15em;align-items:center;justify-content:center;flex:none}
 .ico svg,.research-mark svg{width:100%;height:100%}
 ::selection{background:#cadfff;color:#0a225c}
-.frame{width:min(calc(100% - var(--rail)*2),var(--max));margin-inline:auto}
+.frame{margin-inline:max(var(--rail),calc((100% - var(--max))/2))}
 .skip{position:fixed;top:-60px;left:0;padding:10px 20px;color:var(--ink);background:var(--card);z-index:20}
 .skip:focus{top:0}
 .mast{position:sticky;z-index:12;top:0;background:var(--nav);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -53,7 +53,8 @@ nav a[aria-current]:after{content:"";background:var(--blue);height:2px;position:
 .tools .mobile{display:none}
 .hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(168deg,var(--paper) 15%,var(--sky) 94%);border-bottom:1px solid var(--line);scroll-margin-top:0}
 .hero-in{position:relative;padding:clamp(2.65rem,3.5vw,4rem) 0 clamp(3rem,4vw,4.8rem)}
-.land{position:absolute;inset:0 0 0 auto;width:min(62vw,1110px);z-index:-1;pointer-events:none}
+/* Keep the peaks and their reflection anchored to the same centred span when zoomed out. */
+.land{--span:min(100%,1790px);position:absolute;inset:0 calc((100% - var(--span))/2) 0 auto;width:calc(var(--span)*.62);z-index:-1;pointer-events:none}
 #terrain{display:block;width:100%;height:100%}
 h1,h2{font-family:var(--serif);font-weight:400}
 h1{font-size:clamp(4.35rem,6.45vw,6.25rem);line-height:1.08;color:var(--ink)}
@@ -69,7 +70,7 @@ h1 .name-en{display:block;letter-spacing:-.057em;margin-left:-.035em}
 .quick a .ico{width:1.28rem;height:1.28rem}
 .quick .cv{padding:.15rem 1.16rem;border-radius:7px;background:var(--vivid);color:white;box-shadow:0 2px 5px #2245b419}
 .quick .cv:hover,.primary:hover{background:#123cb9;color:white}
-#render{position:absolute;right:min(0px,calc(50% - 41vw));bottom:1.2rem;gap:.46rem;border-radius:18px;font-size:.81rem;line-height:1.2;padding:.48rem .8rem;color:var(--body);background:var(--nav);border:1px solid var(--line);backdrop-filter:blur(10px)}
+#render{position:absolute;right:0;bottom:1.2rem;gap:.46rem;border-radius:18px;font-size:.81rem;line-height:1.2;padding:.48rem .8rem;color:var(--body);background:var(--nav);border:1px solid var(--line);backdrop-filter:blur(10px)}
 #render:hover{background:var(--paper);color:var(--blue);border-color:var(--blue)}
 #render .ico{width:1.03rem;height:1.03rem}
 h2{font-size:clamp(2rem,2.55vw,2.55rem);line-height:1.15;letter-spacing:-.038em;text-wrap:balance}
@@ -190,7 +191,9 @@ html[lang=zh-CN] h2{font-weight:600;font-size:1.9rem;line-height:1.3}
 html[lang=zh-CN] .experiment h2{font-size:1.34rem}
 html[lang=zh-CN] .lede{line-height:1.85}
 html[lang=zh-CN] .event time{min-width:6.2rem}
-@media(min-width:1850px){.land{width:calc(50% + 200px)}}
+@media(min-width:1550px){
+ .land{--mist:linear-gradient(to left,transparent,#000 min(16%,calc((100vw - 1550px)*.6)));-webkit-mask-image:var(--mist);mask-image:var(--mist)}
+}
 @media(max-width:1120px){
  :root{--rail:5vw}
  .core{grid-template-columns:1.6fr 1fr;gap:2.25rem}
@@ -551,8 +554,12 @@ const navLinks=all('nav a');
 let currentSection='';
 function markLocation(){
  let id='#home';
- for(const link of navLinks){if($(link.hash).getBoundingClientRect().top<=window.innerHeight*.32)id=link.hash}
- if(window.scrollY+innerHeight>root.scrollHeight-3)id=location.hash==='#about'?'#about':'#contact';
+ if(root.scrollHeight<=innerHeight+3){
+   if(navLinks.some(link=>link.hash===location.hash))id=location.hash;
+ }else if(window.scrollY>1){
+   for(const link of navLinks){if($(link.hash).getBoundingClientRect().top<=innerHeight*.32)id=link.hash}
+   if(window.scrollY+innerHeight>root.scrollHeight-3)id=location.hash==='#about'?'#about':'#contact';
+ }
  if(id!==currentSection){currentSection=id;navLinks.forEach(link=>link.hash===id?link.setAttribute('aria-current','location'):link.removeAttribute('aria-current'))}
 }
 addEventListener('scroll',markLocation,{passive:true});addEventListener('resize',markLocation);addEventListener('hashchange',markLocation);
