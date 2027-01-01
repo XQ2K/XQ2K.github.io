@@ -63,8 +63,9 @@ nav a[aria-current]:after{content:"";background:var(--blue);height:2px;position:
  }
  #terrain{margin-left:auto;width:82%}
  /* Only the scenery behind the intro is softened. The text sits above this layer. */
- .land::after{
-   content:"";position:absolute;inset:0 auto 0 0;width:var(--soft-zone,54%);
+ .hero-in::before{
+   content:"";position:absolute;inset:0 auto 0 0;width:var(--soft-zone,55%);pointer-events:none;
+   background:linear-gradient(to right,transparent 48%,color-mix(in srgb,var(--sky) 32%,transparent) 77%);
    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
    --focus:linear-gradient(to right,#000 81%,transparent);
    -webkit-mask-image:var(--focus);mask-image:var(--focus)
@@ -209,7 +210,7 @@ html[lang=zh-CN] .event time{min-width:6.2rem}
  :root{--rail:5vw}
  .core{grid-template-columns:1.6fr 1fr;gap:2.25rem}
  .experiment{padding:1.25rem 1.18rem 1rem}
- .land{--soft-zone:60%}
+ .hero-in{--soft-zone:62%}
  .intro{width:53%}.lede{max-width:96%}
  .quick{gap:1.15rem}
  .paper{grid-template-columns:26% 1fr}
@@ -226,7 +227,7 @@ html[lang=zh-CN] .event time{min-width:6.2rem}
  .venue{gap:.3rem;flex-wrap:wrap;padding-right:120px}
  .intro{width:59%}.quick{gap:.9rem}
  .quick a{font-size:.9rem}
- .land{--soft-zone:67%}
+ .hero-in{--soft-zone:69%}
  .nav,nav{gap:1.1rem}.tools{gap:.85rem}
  nav a{font-size:.9rem}
  .hero-in{padding-block:2.6rem}
