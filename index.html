@@ -32,7 +32,7 @@ img,svg{display:block;max-width:100%}
 .ico{display:inline-flex;width:1.15em;height:1.15em;align-items:center;justify-content:center;flex:none}
 .ico svg,.research-mark svg{width:100%;height:100%}
 ::selection{background:#cadfff;color:#0a225c}
-.frame{margin-inline:max(var(--rail),calc((100% - var(--max))/2))}
+.frame,.land{margin-inline:max(var(--rail),calc((100% - var(--max))/2))}
 .skip{position:fixed;top:-60px;left:0;padding:10px 20px;color:var(--ink);background:var(--card);z-index:20}
 .skip:focus{top:0}
 .mast{position:sticky;z-index:12;top:0;background:var(--nav);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -53,9 +53,23 @@ nav a[aria-current]:after{content:"";background:var(--blue);height:2px;position:
 .tools .mobile{display:none}
 .hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(168deg,var(--paper) 15%,var(--sky) 94%);border-bottom:1px solid var(--line);scroll-margin-top:0}
 .hero-in{position:relative;padding:clamp(2.65rem,3.5vw,4rem) 0 clamp(3rem,4vw,4.8rem)}
-/* Keep the peaks and their reflection anchored to the same centred span when zoomed out. */
-.land{--span:min(100%,1790px);position:absolute;inset:0 calc((100% - var(--span))/2) 0 auto;width:calc(var(--span)*.62);z-index:-1;pointer-events:none}
+/* The terrain and lake end at the same edge as the page content. */
+.land{position:absolute;inset:0;z-index:-1;pointer-events:none}
 #terrain{display:block;width:100%;height:100%}
+@media(min-width:781px){
+ .land{
+   --mist:linear-gradient(to left,transparent,rgba(0,0,0,.65) 3%,#000 7%);
+   -webkit-mask-image:var(--mist);mask-image:var(--mist)
+ }
+ #terrain{margin-left:auto;width:82%}
+ /* Only the scenery behind the intro is softened. The text sits above this layer. */
+ .land::after{
+   content:"";position:absolute;inset:0 auto 0 0;width:var(--soft-zone,54%);
+   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+   --focus:linear-gradient(to right,#000 81%,transparent);
+   -webkit-mask-image:var(--focus);mask-image:var(--focus)
+ }
+}
 h1,h2{font-family:var(--serif);font-weight:400}
 h1{font-size:clamp(4.35rem,6.45vw,6.25rem);line-height:1.08;color:var(--ink)}
 h1 .name-zh{display:block;font:400 .88em/1.12 "STKaiti","Kaiti SC",KaiTi,"Songti SC",SimSun,"Noto Serif CJK SC",serif;letter-spacing:.065em;margin:0 0 .075em -.065em}
@@ -191,13 +205,11 @@ html[lang=zh-CN] h2{font-weight:600;font-size:1.9rem;line-height:1.3}
 html[lang=zh-CN] .experiment h2{font-size:1.34rem}
 html[lang=zh-CN] .lede{line-height:1.85}
 html[lang=zh-CN] .event time{min-width:6.2rem}
-@media(min-width:1550px){
- .land{--mist:linear-gradient(to left,transparent,#000 min(16%,calc((100vw - 1550px)*.6)));-webkit-mask-image:var(--mist);mask-image:var(--mist)}
-}
 @media(max-width:1120px){
  :root{--rail:5vw}
  .core{grid-template-columns:1.6fr 1fr;gap:2.25rem}
  .experiment{padding:1.25rem 1.18rem 1rem}
+ .land{--soft-zone:60%}
  .intro{width:53%}.lede{max-width:96%}
  .quick{gap:1.15rem}
  .paper{grid-template-columns:26% 1fr}
@@ -214,8 +226,7 @@ html[lang=zh-CN] .event time{min-width:6.2rem}
  .venue{gap:.3rem;flex-wrap:wrap;padding-right:120px}
  .intro{width:59%}.quick{gap:.9rem}
  .quick a{font-size:.9rem}
- .land{width:58vw;right:0}
- #render{right:calc(50% - 48vw)}
+ .land{--soft-zone:67%}
  .nav,nav{gap:1.1rem}.tools{gap:.85rem}
  nav a{font-size:.9rem}
  .hero-in{padding-block:2.6rem}
@@ -232,7 +243,7 @@ html[lang=zh-CN] .event time{min-width:6.2rem}
  nav a{padding:.65rem .1rem;height:auto;font-size:1rem}
  nav a[aria-current]:after{display:none}
  .hero-in{padding:2rem 0 clamp(12rem,48vw,18rem)}
- .land{inset:auto -2% -2px auto;width:108%;height:clamp(12.5rem,49vw,18.5rem)}
+ .land{margin-inline:0;inset:auto -2% -2px auto;width:108%;height:clamp(12.5rem,49vw,18.5rem)}
  .intro{width:100%}
  h1{font-size:clamp(3rem,11.3vw,4.6rem)}
  .field{font-size:clamp(1rem,3.6vw,1.23rem);margin-top:.85rem}
